@@ -2,9 +2,7 @@
 
 > A Python data-analysis project for the EWB Courses “Python with AI” assignment.
 
-A clean, beginner-friendly analytics tool that reads student records from a CSV file and produces marks summaries, grades, pass/fail results, subject averages, department comparisons, attendance insights, and a ranked top-five list.
-
-**Important:** This project uses rule-based data analysis. It does not claim to train or use a machine-learning model, because the assignment specifically says advanced machine learning is not required.
+A analytics tool that reads student records from a CSV file and produces marks summaries, grades, pass/fail results, subject averages, department comparisons, attendance insights, and a ranked top-five list.
 
 ## Features
 
@@ -23,9 +21,7 @@ A clean, beginner-friendly analytics tool that reads student records from a CSV 
 ```text
 student-performance-analytics/
 ├── main.py
-├── functions.py
 ├── students.csv
-├── requirements.txt
 ├── README.md
 ├── Project_Documentation.pdf
 └── outputs/
@@ -101,14 +97,3 @@ After running the program, check `outputs/` for:
 ## Learning outcomes
 
 This project demonstrates CSV handling, DataFrames, numerical calculations, functions, loops/iteration through analysis output, conditions, validation, grouping, sorting, and report generation.
-
-## Before submission
-
-- [ ] Run `python main.py` successfully.
-- [ ] Check generated files in `outputs/`.
-- [ ] Read and understand `main.py` and `functions.py`.
-- [ ] Add screenshots of your own run to your documentation if requested.
-- [ ] Create your GitHub repository and confirm the files are visible.
-- [ ] Submit the repository URL using the Google Form supplied by EWB Courses.
-
-**Academic integrity note:** Use this as a starter project, run it yourself, and be prepared to explain the calculations and rules. Follow your trainer's instructions on permitted assistance and dataset use.
