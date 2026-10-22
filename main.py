@@ -1,15 +1,3 @@
-"""
-Student Performance Analytics System
-EWB Edutech Pvt. Ltd. | Python with AI Internship
-
-Run:
-    python main.py
-    python main.py --data studentdata.csv
-
-Required packages:
-    python -m pip install pandas numpy
-"""
-
 from pathlib import Path
 import argparse
 import sys
