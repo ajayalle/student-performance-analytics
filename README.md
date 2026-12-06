@@ -6,6 +6,8 @@
 
 An analytics tool that reads student records from a CSV file and produces marks summaries, grades, pass/fail results, subject averages, department comparisons, attendance insights, and a ranked top-five list.
 
+[Reproducible demo](docs/DEMO.md) · [Quality workflow](https://github.com/ajayalle/student_performance_analytics/actions/workflows/regression.yml) · [Portfolio](https://ajayalle.vercel.app)
+
 ## Features
 
 - Loads and validates student records with **Pandas**
@@ -70,6 +72,10 @@ python main.py --data path/to/your_students.csv
 
 Run `python -m unittest discover -s tests` after installing requirements. The suite covers data validation, grading, CSV export safety and CLI report generation.
 
+## Project demonstration
+
+Try the [synthetic sample dataset](docs/sample_students.csv) using the [step-by-step demonstration](docs/DEMO.md). This avoids using the original dataset for public demonstrations.
+
 ## Dataset format
 
 The included `studentdata.csv` has 25 sample student records. Marks and attendance are on a 0–100 scale. Replace the sample records with permitted data if your trainer provides an official dataset. Do not upload private student data without permission.
@@ -121,4 +127,8 @@ This project demonstrates CSV handling, DataFrames, numerical calculations, func
 
 CI runs Ruff correctness checks, Python compilation, regression tests, `pip check`, and pip-audit against the installed application package versions. The application dependency list is unchanged. CI tools are installed separately. The audit reports known package advisories, not all possible vulnerabilities.
 
-The badge reports the workflow status for `main`, so it may not show a run until this change is merged.
+The badge reports the actual workflow status for `main`.
+
+## Data privacy and licensing
+
+The provenance and publication permissions of the original CSV and PDF have not been established. Prefer the explicitly fictional demo dataset for public examples. Do not publish generated reports containing real student information. No explicit open-source license is currently included; confirm ownership and assignment terms before granting reuse rights.

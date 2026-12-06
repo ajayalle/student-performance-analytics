@@ -88,6 +88,24 @@ class AnalyticsRegressionTests(unittest.TestCase):
             self.assertTrue((output / name).is_file())
         self.assertIn("Pass percentage: 50.00%", (output / "summary_report.txt").read_text(encoding="utf-8"))
 
+    def test_documented_synthetic_demo(self):
+        root = Path(__file__).resolve().parents[1]
+        path = root / "docs" / "sample_students.csv"
+        output = self.root / "demo-outputs"
+        result = subprocess.run(
+            [sys.executable, str(root / "main.py"), "--data", str(path), "--output", str(output)],
+            capture_output=True, text=True, encoding="utf-8",
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = (output / "summary_report.txt").read_text(encoding="utf-8")
+        for expected in ("Total students: 3", "Class average: 69.00/100",
+                         "Passed: 2", "Failed: 1", "Pass percentage: 66.67%"):
+            self.assertIn(expected, report)
+        frame = pd.read_csv(output / "student_results.csv")
+        self.assertEqual(int((frame["attendance_status"] == "Low").sum()), 1)
+        self.assertTrue((output / "department_analysis.csv").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
