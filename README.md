@@ -1,5 +1,7 @@
 # Student Performance Analytics System
 
+[![Quality CI](https://github.com/ajayalle/student_performance_analytics/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/ajayalle/student_performance_analytics/actions/workflows/regression.yml)
+
 > A Python data-analysis project for the EWB Courses “Python with AI” assignment.
 
 An analytics tool that reads student records from a CSV file and produces marks summaries, grades, pass/fail results, subject averages, department comparisons, attendance insights, and a ranked top-five list.
@@ -114,3 +116,9 @@ This is descriptive analytics, not a predictive machine-learning model. The samp
 ## Learning outcomes
 
 This project demonstrates CSV handling, DataFrames, numerical calculations, functions, loops/iteration through analysis output, conditions, validation, grouping, sorting, and report generation.
+
+## Continuous integration
+
+CI runs Ruff correctness checks, Python compilation, regression tests, `pip check`, and pip-audit against the installed application package versions. The application dependency list is unchanged. CI tools are installed separately. The audit reports known package advisories, not all possible vulnerabilities.
+
+The badge reports the workflow status for `main`, so it may not show a run until this change is merged.
