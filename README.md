@@ -1,12 +1,12 @@
 # Student Performance Analytics System
 
-[![Quality CI](https://github.com/ajayalle/student_performance_analytics/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/ajayalle/student_performance_analytics/actions/workflows/regression.yml)
+[![Quality CI](https://github.com/ajayalle/student-performance-analytics/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/ajayalle/student-performance-analytics/actions/workflows/regression.yml)
 
 > A Python data-analysis project for the EWB Courses “Python with AI” assignment.
 
 An analytics tool that reads student records from a CSV file and produces marks summaries, grades, pass/fail results, subject averages, department comparisons, attendance insights, and a ranked top-five list.
 
-[Reproducible demo](docs/DEMO.md) · [Quality workflow](https://github.com/ajayalle/student_performance_analytics/actions/workflows/regression.yml) · [Portfolio](https://ajayalle.vercel.app)
+[Reproducible demo](docs/DEMO.md) · [Quality workflow](https://github.com/ajayalle/student-performance-analytics/actions/workflows/regression.yml) · [Portfolio](https://ajayalle.vercel.app)
 
 ## Features
 
