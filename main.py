@@ -50,7 +50,7 @@ def load_dataset(file_path):
             "or run: python main.py --data path/to/studentdata.csv"
         )
 
-    data = pd.read_csv(file_path)
+    data = pd.read_csv(file_path, dtype={column: "string" for column in ["STUDENT_ID", "NAME", "DEPARTMENT"]})
 
     # Remove empty columns that may be added by spreadsheet exports.
     data = data.dropna(axis=1, how="all")
@@ -66,6 +66,11 @@ def load_dataset(file_path):
 
     if data.empty:
         raise ValueError("The dataset has no student records.")
+
+    for column in ["STUDENT_ID", "NAME", "DEPARTMENT"]:
+        data[column] = data[column].str.strip()
+        if data[column].isna().any() or data[column].eq("").any():
+            raise ValueError(f"Column '{column}' cannot contain empty or whitespace-only values.")
 
     if data["STUDENT_ID"].duplicated().any():
         duplicate_ids = data.loc[
@@ -86,9 +91,6 @@ def load_dataset(file_path):
             raise ValueError(
                 f"Values in '{column}' must be between 0 and 100."
             )
-
-    if data[["STUDENT_ID", "NAME", "DEPARTMENT"]].isna().any().any():
-        raise ValueError("Student ID, name, and department cannot be empty.")
 
     return data
 
@@ -240,12 +242,30 @@ def show_all_results(results):
     )
 
 
+def spreadsheet_safe_text(value):
+    """Neutralize spreadsheet formulas in untrusted text fields."""
+    if isinstance(value, str) and (value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n"))):
+        return "\'" + value
+    return value
+
+
+def spreadsheet_safe_frame(frame, columns):
+    """Return an export copy without changing the analytical results."""
+    safe = frame.copy()
+    for column in columns:
+        if column in safe.columns:
+            safe[column] = safe[column].map(spreadsheet_safe_text)
+    return safe
+
+
 def save_reports(results, department_summary, output_dir):
     """Save calculated results and summaries to CSV/text files."""
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    results.to_csv(output_dir / "student_results.csv", index=False)
-    department_summary.to_csv(
+    spreadsheet_safe_frame(results, ["STUDENT_ID", "NAME", "DEPARTMENT"]).to_csv(
+        output_dir / "student_results.csv", index=False
+    )
+    spreadsheet_safe_frame(department_summary, ["DEPARTMENT"]).to_csv(
         output_dir / "department_analysis.csv", index=False
     )
 
