@@ -2,7 +2,7 @@
 
 > A Python data-analysis project for the EWB Courses “Python with AI” assignment.
 
-A analytics tool that reads student records from a CSV file and produces marks summaries, grades, pass/fail results, subject averages, department comparisons, attendance insights, and a ranked top-five list.
+An analytics tool that reads student records from a CSV file and produces marks summaries, grades, pass/fail results, subject averages, department comparisons, attendance insights, and a ranked top-five list.
 
 ## Features
 
@@ -21,10 +21,12 @@ A analytics tool that reads student records from a CSV file and produces marks s
 ```text
 student-performance-analytics/
 ├── main.py
-├── students.csv
+├── studentdata.csv
+├── requirements.txt
+├── .gitignore
 ├── README.md
 ├── Project_Documentation.pdf
-└── outputs/
+└── outputs/  # generated locally
     ├── student_results.csv
     ├── department_analysis.csv
     └── summary_report.txt
@@ -53,7 +55,7 @@ student-performance-analytics/
    python main.py
    ```
 
-To use another dataset:
+To use another dataset (with the same case-sensitive column names):
 
 ```bash
 python main.py --data path/to/your_students.csv
@@ -61,9 +63,9 @@ python main.py --data path/to/your_students.csv
 
 ## Dataset format
 
-The included `students.csv` has 25 sample student records. Marks and attendance are on a 0–100 scale. Replace the sample records with permitted data if your trainer provides an official dataset. Do not upload private student data without permission.
+The included `studentdata.csv` has 25 sample student records. Marks and attendance are on a 0–100 scale. Replace the sample records with permitted data if your trainer provides an official dataset. Do not upload private student data without permission.
 
-Columns: `student_id`, `name`, `department`, `python_marks`, `maths_marks`, `data_analysis_marks`, `communication_marks`, `programming_marks`, `attendance_percent`.
+Columns: `STUDENT_ID`, `NAME`, `DEPARTMENT`, `python_marks`, `maths_marks`, `data_analysis_marks`, `communication_marks`, `programming_marks`, `attendance_percent`.
 
 ## Rules used
 
@@ -93,6 +95,14 @@ After running the program, check `outputs/` for:
 - `student_results.csv` — all records with calculated fields
 - `department_analysis.csv` — department averages
 - `summary_report.txt` — class summary and subject averages
+
+## Workflow
+
+CSV input → validation → marks and attendance calculations → grouped analysis → terminal reports and CSV/text exports.
+
+## Limitations
+
+This is descriptive analytics, not a predictive machine-learning model. The sample data is intended for learning; do not publish personal student records or generated reports containing private information.
 
 ## Learning outcomes
 
