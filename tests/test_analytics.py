@@ -1,4 +1,7 @@
 """Run from the repository root: python -m unittest discover -s tests."""
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -72,6 +75,18 @@ class AnalyticsRegressionTests(unittest.TestCase):
         exported_summary = pd.read_csv(out / "department_analysis.csv")
         self.assertEqual(exported_summary.loc[0, "DEPARTMENT"], "'@ECE")
         self.assertEqual(results.loc[0, "NAME"], "=1+1")
+
+    def test_cli_entry_point_and_outputs(self):
+        path = self.root / "test.csv"
+        pd.DataFrame([self.row("001"), self.row("002", mark=34)], columns=REQUIRED_COLUMNS).to_csv(path, index=False)
+        output = self.root / "cli-outputs"
+        script = Path(__file__).resolve().parents[1] / "main.py"
+        result = subprocess.run([sys.executable, str(script), "--data", str(path), "--output", str(output)], capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("PROJECT COMPLETED SUCCESSFULLY", result.stdout)
+        for name in ("student_results.csv", "department_analysis.csv", "summary_report.txt"):
+            self.assertTrue((output / name).is_file())
+        self.assertIn("Pass percentage: 50.00%", (output / "summary_report.txt").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
