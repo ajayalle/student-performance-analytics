@@ -20,7 +20,10 @@ An analytics tool that reads student records from a CSV file and produces marks 
 
 ```text
 student-performance-analytics/
-├── main.py
+├── main.py          # CLI entry point
+├── analytics.py     # Data validation and calculations
+├── reports.py       # Console and file reports
+├── tests/           # Regression and CLI tests
 ├── studentdata.csv
 ├── requirements.txt
 ├── .gitignore
@@ -60,6 +63,10 @@ To use another dataset (with the same case-sensitive column names):
 ```bash
 python main.py --data path/to/your_students.csv
 ```
+
+## Tests
+
+Run `python -m unittest discover -s tests` after installing requirements. The suite covers data validation, grading, CSV export safety and CLI report generation.
 
 ## Dataset format
 
