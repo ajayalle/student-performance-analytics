@@ -1,0 +1,4 @@
+STUDENT_ID,NAME,DEPARTMENT,python_marks,maths_marks,data_analysis_marks,communication_marks,programming_marks,attendance_percent
+DEMO001,Demo Student A,ECE,80,80,80,80,80,90
+DEMO002,Demo Student B,EE,65,65,65,65,65,85
+DEMO003,Demo Student C,ECE,30,70,70,70,70,60
